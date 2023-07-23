@@ -95,7 +95,7 @@ also you can exclude some vulnerabilities that WRock will searching for vulnerab
 
 `-f` FORMAT or `--format=FORMAT`: Sets the output format for the scan results, allowing you to choose from different formats such as text or json.
 
-    python3 webrock.py -t http://example.com -f json
+    python3 webrock.py -t http://example.com -f json -o output.json
 
 ***
 ## Report Writing
@@ -253,6 +253,12 @@ Setting a specific timeout ensures that the subdomain enumeration process does n
 
     python3 webrock.py -t http://example.com --mode recon --subfinder-apis "Source1:API1+API2,Source2:API1"
 
+And also you can pass the APIs in a yaml file as subfinder.
+
+**Example**: 
+
+    python3 webrock.py -t http://example.com --mode recon --subfinder-apis path/to/apis.yaml
+
 ### Use All Subfinder Sources
 `--subfinder-all` BenefitInstructs the scanner to use all available sources supported by Subfinder.
 
@@ -371,6 +377,16 @@ The --wordlists option allows you to specify the path to a wordlist file that WR
 
 
 In this example, WRock will perform fuzzing using the words in the specified wordlist file /path/to/wordlist.txt, replacing the FUZZ keyword in the target URL with each word from the wordlist.
+
+You can supply one or more wordlists on the command line, and in case you wish (or are using multiple wordlists) you can choose a custom `FUZZ` keyword for them. To do this, add a colon and the name after the wordlist filename (without whitespaces). Default is always `FUZZ`. A single keyword can also be used in multiple locations in the HTTP request.
+
+    python3 webrock.py -t https://target.com/CUSTOMKEYWORD -m fuzz --wordlists path/to/wordlist.txt:CUSTOMKEYWORD
+
+**Multiple wordlists**
+
+You can supply ffuf with multiple wordlists (remember to configure a custom keyword for them though!). The behavior differs from the operation mode selected.
+
+    python3 webrock.py -t https://WORD.DOMAIN/ -m fuzz --wordlists path/to/domains.txt:DOMAIN,path/to/words.txt:WORD --matchers mc:all
  
 **Option: --matchers=MATCHERS**
 
