@@ -349,7 +349,7 @@ These JS Analyzer options allow you to fine-tune the analysis of JavaScript file
 | mw           | Match the amount of words in the response. |
 
 
-## Available Options:
+## Available Filters:
 
 | Filter Name | Description |
 | ----------  | ----------- |
